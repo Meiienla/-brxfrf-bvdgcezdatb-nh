@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resident Evil Village - Treasure Boxes Checklist</title>
+  <style>
+    :root {
+      --bg: #141311;
+      --panel: #1d1b18;
+      --panel-2: #24211d;
+      --border: #3a3530;
+      --text: #e8e2d8;
+      --muted: #b7aea0;
+      --accent: #b89a5a;
+      --accent-2: #8f2f2a;
+      --good: #7fa06a;
+      --warn: #d2a34a;
+      --danger: #d46a5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #2a2520 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 24px 16px 40px;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding: 28px 20px 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #221f1b 0%, var(--panel) 100%);
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      margin: 10px auto 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 15px;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 260px;
+    }
+    .progress-text {
+      min-width: 130px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .progress-text strong { color: var(--accent); font-size: 18px; }
+    .bar {
+      flex: 1;
+      height: 10px;
+      background: #0f0e0d;
+      border: 1px solid #3a332c;
+      border-radius: 999px;
+      overflow: hidden;
+      min-width: 120px;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #7a5a2a, var(--accent));
+      transition: width 0.2s ease;
+    }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 13px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #5a5046;
+      background: #2a2723;
+      color: var(--text);
+      cursor: pointer;
+    }
+    button:hover { background: #35312c; border-color: #7a6a58; }
+    button.danger { border-color: #6a3a36; color: #f0d8d5; }
+    button.danger:hover { background: #3a2523; }
+
+    .note {
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      background: #211c18;
+      border-left: 4px solid var(--warn);
+      border-radius: 4px;
+      color: #ddd3c2;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 14px;
+    }
+    .note strong { color: #f0c46a; }
+
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+    .card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { background: var(--panel-2); }
+    .card.completed {
+      border-color: #3f4a3a;
+      background: #191c17;
+    }
+    .card.completed .title { color: #a9b39f; }
+    .card.completed .details { opacity: 0.85; }
+    .check-wrap {
+      padding-top: 2px;
+    }
+    input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 4px;
+      background: #2f261d;
+      border: 1px solid #5a4630;
+      color: var(--accent);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+    .badge-missable {
+      background: #4a1f1d;
+      color: #ffb8b1;
+      border: 1px solid #7a3a36;
+    }
+    .details {
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 14px;
+      color: #d8d0c2;
+      display: grid;
+      gap: 6px;
+    }
+    .details p { margin: 0; }
+    .label {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .reward { color: #ead9a8; }
+    .location { color: #d6dce3; }
+    .tip {
+      color: #cfc7ba;
+      padding-left: 10px;
+      border-left: 2px solid #4a433b;
+      margin-top: 4px;
+    }
+    footer {
+      margin-top: 22px;
+      padding: 14px 4px;
+      text-align: center;
+      color: #8f877b;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 12px;
+    }
+    @media (max-width: 640px) {
+      body { padding: 14px 10px 28px; }
+      .card { padding: 14px 12px; gap: 10px; }
+      .title { font-size: 19px; }
+      .toolbar { padding: 12px; }
+    }
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      header, .card, .toolbar, .note { box-shadow: none; background: #fff; color: #111; border-color: #999; }
+      .subtitle, .progress-text, .details, .tip, .label, .location, footer { color: #333; }
+      .title, .reward { color: #111; }
+      .actions { display: none; }
+      .bar { border-color: #999; }
+      .badge-missable { background: #fff; color: #900; border-color: #900; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Resident Evil Village (RE8)</div>
+      <h1>Treasure Boxes Checklist</h1>
+      <p class="subtitle">
+        Track the 8 map-marked treasure locations in the Village. Most can still be collected before the point of no return (Heisenberg's Factory), but one is missable.
+      </p>
+    </header>
+
+    <div class="toolbar">
+      <div class="progress-wrap">
+        <div class="progress-text"><strong id="doneCount">0</strong> / <span id="totalCount">8</span> found</div>
+        <div class="bar" aria-hidden="true"><div class="bar-fill" id="barFill"></div></div>
+      </div>
+      <div class="actions">
+        <button type="button" id="markAll">Mark all</button>
+        <button type="button" id="resetAll" class="danger">Reset</button>
+      </div>
+    </div>
+
+    <p class="note">
+      <strong>Missable warning:</strong> <em>Beneviento's Treasure</em> requires the Headstone Slab from the graveyard crypt near Castle Dimitrescu's gate. Grab it as soon as you can after leaving the castle, because the crypt becomes inaccessible later.
+    </p>
+
+    <div class="list" id="treasureList">
+
+      <label class="card" data-id="luiza">
+        <div class="check-wrap"><input type="checkbox" id="luiza"></div>
+        <div class="content">
+          <div class="card-head">
+            <span class="num">1</span>
+            <h2 class="title">Luiza's Heirloom</h2>
+          </div>
+          <div class="details">
+            <p><span class="label">Location:</span> <span class="location">Chest on the front steps of Luiza's House (accessible after returning from Castle Dimitrescu).</span></p>
+            <p><span class="label">Reward:</span> <span class="reward">Luiza's Necklace &rarr; Necklace Stone (8,000 Lei) + Luiza's Key &rarr; Cesare's Goblet (19,000 Lei).</span></p>
+            <p class="tip"><span class="label">How:</span> Open the chest for Luiza's Necklace. Inspect it in Key Items to get the Necklace Stone, then inspect again for Luiza's Key. Use the key on the chest in the small shrine on the path back toward the Ritual Site to get Cesare's Goblet.</p>
+          </div>
+        </div>
+      </label>
+
+      <label class="card" data-id="beneviento">
+        <div class="check-wrap"><input type="checkbox" id="beneviento"></div>
+        <div class="content">
+          <div class="card-head">
+            <span class="num">2</span>
+            <h2 class="title">Beneviento's Treasure <span class="badge badge-missable">Missable</span></h2>
+          </div>
+          <div class="details">
+            <p><span class="label">Location:</span> <span class="location">Graveyard by the door leading to House Beneviento (Gardener's area).</span></p>
+            <p><span class="label">Reward:</span> <span class="reward">Berengario's Chalice (18,000 Lei).</span></p>
+            <p class="tip"><span class="label">How:</span> Pick up the <strong>Broken Slab / Headstone Slab</strong> from the crypt in the graveyard near Castle Dimitrescu's gate (missable). After completing House Beneviento, return to the Beneviento graveyard, defeat the large axe-wielding enemy, place the slab on the grave, and open the coffin.</p>
+          </div>
+        </div>
+      </label>
+
+      <label class="card" data-id="waterwheel">
+        <div class="check-wrap"><input type="checkbox" id="waterwheel"></div>
+        <div class="content">
+          <div class="card-head">
+            <span class="num">3</span>
+            <h2 class="title">Waterwheel Weapon</h2>
+          </div>
+          <div class="details">
+            <p><span class="label">Location:</span> <span class="location">Locked Iron Insignia door in the building near the waterwheel in East Old Town (on the way to Moreau).</span></p>
+            <p><span class="label">Reward:</span> <span class="reward">GM 79 Grenade Launcher (or 20,000 Lei if already obtained in a later playthrough).</span></p>
+            <p class="tip"><span class="label">How:</span> Use the Iron Insignia Key on the door and open the chest inside.</p>
+          </div>
+        </div>
+      </label>
+
+      <label class="card" data-id="maestro">
+        <div class="check-wrap"><input type="checkbox" id="maestro"></div>
+        <div class="content">
+          <div class="card-head">
+            <span class="num">4</span>
+            <h2 class="title">Maestro's Collection</h2>
+          </div>
+          <div class="details">
+            <p><span class="label">Location:</span> <span class="location">Luthier's House in West Old Town (the house with the coded cabinet).</span></p>
+            <p><span class="label">Reward:</span> <span class="reward">Steel Hraesvelgr (14,000 Lei) + F2 Rifle High-Capacity Mag (or 10,000 Lei if the part was already obtained).</span></p>
+            <p class="tip"><span class="label">How:</span> After House Beneviento, pick up Luthier's Key from the Gardener's House. Unlock Luthier's House and enter the cabinet code <strong>27-09-17</strong>.</p>
+          </div>
+        </div>
+      </label>
+
+      <label class="card" data-id="moreau">
+        <div class="check-wrap"><input type="checkbox" id="moreau"></div>
+        <div class="content">
+          <div class="card-head">
+            <span class="num">5</span>
+            <h2 class="title">Moreau's Hidden Weapon</h2>
+          </div>
+          <div class="details">
+            <p><span class="label">Location:</span> <span class="location">Backtrack to Moreau's Lab area after defeating Moreau; house behind the crank-locked gate (first windmill area).</span></p>
+            <p><span class="label">Reward:</span> <span class="reward">M1851 Wolfsbane Magnum (or 30,000 Lei if already obtained).</span></p>
+            <p class="tip"><span class="label">How:</span> After getting the Crank from Moreau, use it on the mechanical gate near Moreau's Lab, follow the path to the house, and crouch through the hole in the wall to reach the chest.</p>
+          </div>
+        </div>
+      </label>
+
+      <label class="card" data-id="riverbank">
+        <div class="check-wrap"><input type="checkbox" id="riverbank"></div>
+        <div class="content">
+          <div class="card-head">
+            <span class="num">6</span>
+            <h2 class="title">Riverbank Treasure House</h2>
+          </div>
+          <div class="details">
+            <p><span class="label">Location:</span> <span class="location">Underground room beneath Castle Dimitrescu, reached by boat from the Lone Road (Altar/ceremony area) after lowering the drawbridge.</span></p>
+            <p><span class="label">Reward:</span> <span class="reward">Golden Lady Statue (20,000 Lei).</span></p>
+            <p class="tip"><span class="label">How:</span> Use the Crank to lower the Lone Road drawbridge, take the boat north to the dock, and enter the castle basement. Puzzle 1: shoot the hanging fire lantern into the two unlit braziers. Puzzle 2: lure a Moroaica into the flames, then guide it to light the brazier in the side room to open the final door.</p>
+          </div>
+        </div>
+      </label>
+
+      <label class="card" data-id="cannibal">
+        <div class="check-wrap"><input type="checkbox" id="cannibal"></div>
+        <div class="content">
+          <div class="card-head">
+            <span class="num">7</span>
+            <h2 class="title">Cannibal's Plunder</h2>
+          </div>
+          <div class="details">
+            <p><span class="label">Location:</span> <span class="location">Otto's Mill / the Old Mill, in the room past the large axe-wielding miniboss (on the way to the Stronghold).</span></p>
+            <p><span class="label">Reward:</span> <span class="reward">Father Nichola's Angel (22,000 Lei).</span></p>
+            <p class="tip"><span class="label">How:</span> Defeat the axe miniboss (Urias Drac) guarding the gate/door, go through the meat-filled rooms, and open the chest in the hallway beyond.</p>
+          </div>
+        </div>
+      </label>
+
+      <label class="card" data-id="stronghold">
+        <div class="check-wrap"><input type="checkbox" id="stronghold"></div>
+        <div class="content">
+          <div class="card-head">
+            <span class="num">8</span>
+            <h2 class="title">Treasure Under the Stronghold</h2>
+          </div>
+          <div class="details">
+            <p><span class="label">Location:</span> <span class="location">Room immediately after collecting the fourth flask in the Stronghold.</span></p>
+            <p><span class="label">Reward:</span> <span class="reward">Guglielmo's Plate (25,000 Lei).</span></p>
+            <p class="tip"><span class="label">How:</span> After the Stronghold escape and picking up the flask, look to the left in the next room before moving on.</p>
+          </div>
+        </div>
+      </label>
+
+    </div>
+
+    <footer>
+      Checklist progress is saved in your browser (local storage). &bull; Rewards shown are base sell values.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 're8-treasure-boxes-checklist-v1';
+      const boxes = Array.from(document.querySelectorAll('input[type="checkbox"][id]'));
+      const totalCount = document.getElementById('totalCount');
+      const doneCount = document.getElementById('doneCount');
+      const barFill = document.getElementById('barFill');
+      const markAll = document.getElementById('markAll');
+      const resetAll = document.getElementById('resetAll');
+
+      totalCount.textContent = boxes.length;
+
+      function load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          boxes.forEach(box => { box.checked = !!saved[box.id]; });
+        } catch (e) {
+          // Ignore storage errors (e.g. private mode restrictions)
+        }
+      }
+
+      function save() {
+        const state = {};
+        boxes.forEach(box => { state[box.id] = box.checked; });
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function render() {
+        const done = boxes.filter(b => b.checked).length;
+        doneCount.textContent = done;
+        const pct = boxes.length ? (done / boxes.length) * 100 : 0;
+        barFill.style.width = pct + '%';
+        boxes.forEach(box => {
+          const card = box.closest('.card');
+          if (card) card.classList.toggle('completed', box.checked);
+        });
+      }
+
+      boxes.forEach(box => {
+        box.addEventListener('change', function () {
+          save();
+          render();
+        });
+      });
+
+      markAll.addEventListener('click', function () {
+        boxes.forEach(box => { box.checked = true; });
+        save();
+        render();
+      });
+
+      resetAll.addEventListener('click', function () {
+        boxes.forEach(box => { box.checked = false; });
+        save();
+        render();
+      });
+
+      load();
+      render();
+    })();
+  </script>
+</body>
+</html>
